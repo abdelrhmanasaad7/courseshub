@@ -1,0 +1,78 @@
+<header class="navbar-header">
+  <div class="navbar-container">
+    <!-- Brand Logo -->
+    <a routerLink="/" class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+          <path d="M2 17l10 5 10-5"></path>
+          <path d="M2 12l10 5 10-5"></path>
+        </svg>
+      </div>
+      <span class="logo-text">courses<span>hub</span></span>
+    </a>
+
+    <!-- Desktop Navigation Menu -->
+    <nav class="nav-menu">
+      <a routerLink="/" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      <a routerLink="/courses" class="nav-link" routerLinkActive="active">Courses</a>
+      
+      @if (auth.isLoggedIn() && auth.currentUser()?.role === 'admin') {
+        <a routerLink="/admin-dashboard" class="nav-link admin-tag" routerLinkActive="active">Dashboard</a>
+      }
+    </nav>
+
+    <!-- Desktop User/Auth Section -->
+    <div class="nav-actions">
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/profile" class="nav-profile-link">
+          <div class="avatar-placeholder">
+            {{ auth.currentUser()?.name?.charAt(0) || 'U' }}
+          </div>
+          <span class="nav-username">{{ auth.currentUser()?.name }}</span>
+        </a>
+        <button (click)="logout()" class="logout-btn">
+          <span>Sign Out</span>
+        </button>
+      } @else {
+        <a routerLink="/login" class="login-link">Sign In</a>
+        <a routerLink="/register" class="register-btn">Get Started</a>
+      }
+    </div>
+
+    <!-- Mobile Hamburger Toggle -->
+    <button class="mobile-toggle" (click)="toggleMobileMenu()" [attr.aria-expanded]="isMobileMenuOpen" aria-label="Toggle Navigation">
+      <span class="hamburger-bar" [class.open]="isMobileMenuOpen"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  @if (isMobileMenuOpen) {
+    <div class="mobile-dropdown animate-fade-in">
+      <a routerLink="/" class="mobile-link" (click)="isMobileMenuOpen = false">Home</a>
+      <a routerLink="/courses" class="mobile-link" (click)="isMobileMenuOpen = false">Courses</a>
+      
+      @if (auth.isLoggedIn() && auth.currentUser()?.role === 'admin') {
+        <a routerLink="/admin-dashboard" class="mobile-link" (click)="isMobileMenuOpen = false">Admin Dashboard</a>
+      }
+      
+      <div class="mobile-divider"></div>
+
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/profile" class="mobile-profile-info" (click)="isMobileMenuOpen = false">
+          <div class="avatar-placeholder">
+            {{ auth.currentUser()?.name?.charAt(0) || 'U' }}
+          </div>
+          <div class="mobile-user-details">
+            <span class="mobile-name">{{ auth.currentUser()?.name }}</span>
+            <span class="mobile-email">{{ auth.currentUser()?.email }}</span>
+          </div>
+        </a>
+        <button (click)="logout()" class="mobile-logout-btn">Sign Out</button>
+      } @else {
+        <a routerLink="/login" class="mobile-link mobile-login" (click)="isMobileMenuOpen = false">Sign In</a>
+        <a routerLink="/register" class="mobile-register-btn" (click)="isMobileMenuOpen = false">Get Started</a>
+      }
+    </div>
+  }
+</header>

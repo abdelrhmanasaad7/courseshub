@@ -1,0 +1,233 @@
+<div class="home-wrapper">
+  <!-- Glowing Background Orbs -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <span class="hero-badge">Next-Gen E-Learning</span>
+      <h1>Shape Your Future with Modern Skills</h1>
+      <p class="hero-subtitle">
+        Access premium courses taught by industry veterans. Learn at your own pace and gain hands-on expertise in backend, frontend, database engineering, and UI/UX design.
+      </p>
+
+      <!-- Search Bar -->
+      <form class="hero-search-form" (submit)="$event.preventDefault(); onSearch()">
+        <div class="search-input-wrapper">
+          <span class="search-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input 
+            type="text" 
+            name="searchQuery" 
+            [(ngModel)]="searchQuery" 
+            placeholder="Search for courses (e.g. Node.js, MongoDB)..." 
+            aria-label="Search courses">
+          <button type="submit" class="search-submit-btn">Search</button>
+        </div>
+      </form>
+
+      <!-- Stats Grid -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">10k+</span>
+          <span class="stat-label">Active Students</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">200+</span>
+          <span class="stat-label">Premium Classes</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">4.8★</span>
+          <span class="stat-label">Average Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Grid Section -->
+  <section class="categories-section">
+    <div class="section-header">
+      <h2>Explore Top Categories</h2>
+      <p>Discover courses in high-demand domains to accelerate your career growth</p>
+    </div>
+    <div class="categories-grid">
+      <!-- Category Card 1 -->
+      <a [routerLink]="['/courses']" [queryParams]="{category: 'Frontend'}" class="category-card">
+        <div class="category-icon frontend-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </div>
+        <h3>Frontend Dev</h3>
+        <p>HTML, CSS, React, Angular, and modern UI practices.</p>
+        <span class="explore-link">Explore courses &rarr;</span>
+      </a>
+
+      <!-- Category Card 2 -->
+      <a [routerLink]="['/courses']" [queryParams]="{category: 'Backend'}" class="category-card">
+        <div class="category-icon backend-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+          </svg>
+        </div>
+        <h3>Backend Engineering</h3>
+        <p>Node.js, Express, REST APIs, and scalable architectures.</p>
+        <span class="explore-link">Explore courses &rarr;</span>
+      </a>
+
+      <!-- Category Card 3 -->
+      <a [routerLink]="['/courses']" [queryParams]="{category: 'Database'}" class="category-card">
+        <div class="category-icon database-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+          </svg>
+        </div>
+        <h3>Database Management</h3>
+        <p>MongoDB, Mongoose, SQL, and database optimization.</p>
+        <span class="explore-link">Explore courses &rarr;</span>
+      </a>
+
+      <!-- Category Card 4 -->
+      <a [routerLink]="['/courses']" [queryParams]="{category: 'UI/UX'}" class="category-card">
+        <div class="category-icon uiux-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"></path>
+            <path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"></path>
+          </svg>
+        </div>
+        <h3>UI/UX Design</h3>
+        <p>Wireframing, prototyping, user research, and premium design.</p>
+        <span class="explore-link">Explore courses &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured Courses Section -->
+  <section class="featured-courses-section">
+    <div class="section-header">
+      <h2>Featured Courses</h2>
+      <p>Our top-rated programs chosen by thousands of successful alumni</p>
+    </div>
+
+    @if (isLoading()) {
+      <div class="loader-container">
+        <span class="spinner"></span>
+        <p>Loading featured classes...</p>
+      </div>
+    } @else {
+      <div class="courses-grid">
+        @for (course of featuredCourses(); track course._id) {
+          <div class="course-card">
+            <!-- Card Header/Image placeholder -->
+            <div class="course-card-image">
+              <span class="category-tag">{{ course.category }}</span>
+              <div class="card-glow-overlay"></div>
+              <!-- Fallback gradient design when picture is missing -->
+              <div class="gradient-fallback">
+                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Card Content -->
+            <div class="course-card-content">
+              <div class="rating-row">
+                <span class="stars">★ {{ course.rating | number:'1.1-1' }}</span>
+                <span class="students">{{ course.studentcount }} students</span>
+              </div>
+              <h3>{{ course.title }}</h3>
+              <p class="instructor">By {{ course.instructor }}</p>
+
+              <div class="course-info">
+                <span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                  </svg>
+                  {{ course.lessoncount }} Lessons
+                </span>
+              </div>
+
+              <div class="card-footer">
+                <span class="price">{{ course.price ? '$' + course.price : 'Free' }}</span>
+                <a [routerLink]="['/courses', course._id]" class="view-btn">View Details</a>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="benefits-section">
+    <div class="section-header">
+      <h2>The courseshub Experience</h2>
+      <p>We provide tools, mentorship, and structures designed to help you succeed</p>
+    </div>
+    <div class="benefits-grid">
+      <!-- Benefit 1 -->
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <h3>Verified Certification</h3>
+        <p>Receive digital certificates upon successful course completion to showcase on your CV.</p>
+      </div>
+
+      <!-- Benefit 2 -->
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2z"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <h3>Curated Learning Paths</h3>
+        <p>Follow a progressive curriculum that builds concepts from foundational to expert level.</p>
+      </div>
+
+      <!-- Benefit 3 -->
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <h3>Lifetime Access</h3>
+        <p>Enroll once and enjoy permanent access to course lectures and subsequent content updates.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section animate-pulse">
+    <div class="cta-content">
+      <h2>Begin Your Tech Odyssey Today</h2>
+      <p>Join a community of 10,000+ engineers, designers, and databases administrators building the future.</p>
+      <div class="cta-actions">
+        <a routerLink="/register" class="cta-primary">Create Free Account</a>
+        <a routerLink="/courses" class="cta-secondary">Explore All Courses</a>
+      </div>
+    </div>
+  </section>
+</div>

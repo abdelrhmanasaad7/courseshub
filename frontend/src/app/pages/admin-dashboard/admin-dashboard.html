@@ -1,0 +1,253 @@
+<div class="admin-wrapper">
+  <!-- Glowing Background Orbs -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <div class="admin-container">
+    <div class="admin-header">
+      <div class="header-text">
+        <h1>Course Management Center</h1>
+        <p>Monitor platform statistics, update existing classes, or create new courses</p>
+      </div>
+      <button (click)="openAddModal()" class="add-course-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Add New Course</span>
+      </button>
+    </div>
+
+    <!-- Stats Grid widgets -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-card-icon courses-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </div>
+        <div class="stat-card-info">
+          <span class="stat-val">{{ totalCourses }}</span>
+          <span class="stat-lbl">Total Courses</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-icon active-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        <div class="stat-card-info">
+          <span class="stat-val">{{ activeCourses }}</span>
+          <span class="stat-lbl">Active Classes</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-icon rating-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </div>
+        <div class="stat-card-info">
+          <span class="stat-val">{{ averageRating | number:'1.1-1' }}★</span>
+          <span class="stat-lbl">Average Rating</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-icon students-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <div class="stat-card-info">
+          <span class="stat-val">{{ totalStudents | number }}</span>
+          <span class="stat-lbl">Total Students</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table Card -->
+    <div class="table-card">
+      @if (isLoading()) {
+        <div class="loader-container">
+          <span class="spinner"></span>
+          <p>Loading course catalog database...</p>
+        </div>
+      } @else {
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Course Details</th>
+                <th>Category</th>
+                <th>Instructor</th>
+                <th>Price</th>
+                <th>Lessons</th>
+                <th>Students</th>
+                <th>Rating</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (course of courses; track course._id) {
+                <tr [class.deleted-row]="course.isdeleted">
+                  <!-- Course Title / ID -->
+                  <td>
+                    <div class="title-cell">
+                      <span class="course-name">{{ course.title }}</span>
+                      <span class="course-id">ID: {{ course._id }}</span>
+                    </div>
+                  </td>
+                  <!-- Category -->
+                  <td><span class="category-cell">{{ course.category }}</span></td>
+                  <!-- Instructor -->
+                  <td><span class="instructor-cell">{{ course.instructor }}</span></td>
+                  <!-- Price -->
+                  <td><span class="price-cell">{{ course.price ? '$' + course.price : 'Free' }}</span></td>
+                  <!-- Lessons -->
+                  <td><span class="count-cell">{{ course.lessoncount }}</span></td>
+                  <!-- Students -->
+                  <td><span class="count-cell">{{ course.studentcount }}</span></td>
+                  <!-- Rating -->
+                  <td><span class="rating-cell">★ {{ course.rating | number:'1.1-1' }}</span></td>
+                  <!-- Status -->
+                  <td>
+                    @if (course.isdeleted) {
+                      <span class="status-badge deleted">Deleted</span>
+                    } @else {
+                      <span class="status-badge active">Active</span>
+                    }
+                  </td>
+                  <!-- Actions -->
+                  <td>
+                    <div class="action-buttons">
+                      @if (course.isdeleted) {
+                        <button (click)="course._id && restoreCourse(course._id)" class="action-btn restore" title="Restore Course">
+                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                          </svg>
+                        </button>
+                      } @else {
+                        <button (click)="openEditModal(course)" class="action-btn edit" title="Edit Course">
+                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                          </svg>
+                        </button>
+                        <button (click)="course._id && deleteCourse(course._id)" class="action-btn delete" title="Delete Course">
+                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                          </svg>
+                        </button>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Add/Edit Modal overlay -->
+  @if (isModalOpen) {
+    <div class="modal-backdrop" (click)="closeModal()">
+      <div class="modal-card animate-fade-in" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>{{ isEditMode ? 'Modify Course Details' : 'Publish New Course' }}</h2>
+          <button (click)="closeModal()" class="close-modal-btn">&times;</button>
+        </div>
+
+        <form class="modal-form" (submit)="$event.preventDefault(); saveCourse()">
+          <!-- Row 1: Title & Category -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="m-title">Course Title</label>
+              <input type="text" id="m-title" name="title" [(ngModel)]="title" placeholder="e.g. Docker Fundamentals" required>
+            </div>
+            <div class="form-group">
+              <label for="m-category">Category</label>
+              <select id="m-category" name="category" [(ngModel)]="category" required>
+                <option value="" disabled select>Choose category</option>
+                <option value="Frontend">Frontend</option>
+                <option value="Backend">Backend</option>
+                <option value="Database">Database</option>
+                <option value="UI/UX">UI/UX</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 2: Instructor & Price -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="m-instructor">Instructor Name</label>
+              <input type="text" id="m-instructor" name="instructor" [(ngModel)]="instructor" placeholder="e.g. John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="m-price">Price ($)</label>
+              <input type="number" id="m-price" name="price" [(ngModel)]="price" placeholder="e.g. 1500 (0 for Free)" min="0" required>
+            </div>
+          </div>
+
+          <!-- Row 3: Lessons, Initial Students, Rating -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="m-lessons">Lesson Count</label>
+              <input type="number" id="m-lessons" name="lessoncount" [(ngModel)]="lessoncount" placeholder="e.g. 15" min="1" required>
+            </div>
+            <div class="form-group">
+              <label for="m-students">Initial Students</label>
+              <input type="number" id="m-students" name="studentcount" [(ngModel)]="studentcount" placeholder="e.g. 100" min="0" required>
+            </div>
+            <div class="form-group">
+              <label for="m-rating">Initial Rating</label>
+              <input type="number" id="m-rating" name="rating" [(ngModel)]="rating" placeholder="e.g. 4.8" min="1" max="5" step="0.1" required>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" (click)="closeModal()" class="cancel-btn">Cancel</button>
+            <button type="submit" class="save-btn">
+              <span>{{ isEditMode ? 'Update' : 'Publish' }}</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Custom Toast Notification -->
+@if (showToast) {
+  <div class="toast-container" [class]="toastType">
+    <div class="toast-content">
+      <span class="toast-icon">
+        @if (toastType === 'success') {
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        }
+      </span>
+      <p class="toast-msg">{{ toastMessage }}</p>
+    </div>
+    <div class="toast-progress"></div>
+  </div>
+}
